@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NPP／IPOE 考前測驗</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mu:#6b7385;--bd:#d9dde5;--ac:#1f5fbf;--ok:#1e8a4c;--okb:#e3f4ea;--no:#c03030;--nob:#fbe7e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b212b;--tx:#e8ebf1;--mu:#98a1b3;--bd:#2f3744;--ac:#6ea2ee;--ok:#5cc88a;--okb:#163023;--no:#ef7b7b;--nob:#3a1d1d}}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:8px 0 4px}p.s{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+.btn.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:6px 14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem}
+.q{font-size:1.1rem;font-weight:600;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:11px 14px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--okb);color:var(--tx)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.exp{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);font-size:.95rem}
+.big{font-size:2.6rem;font-weight:700;color:var(--ac);margin:4px 0}
+.w{border-top:1px solid var(--bd);padding:10px 0;font-size:.92rem}.w b{color:var(--ok)}
+.hide{display:none}
+</style></head><body><main>
+<h1>NPP／IPOE 考前測驗</h1>
+<p class="s">依《海軍作戰環境情報準備教範》與《海軍計畫程序教範》重點整理出題</p>
+<div id="app" class="card"></div>
+</main>
+<script>
+// 每題第一個選項為正確答案，執行時會隨機打亂
+const Q=[
+["I","IPOE 四大程序的正確順序為？",["界定戰場→分析地區→評估威脅→確認敵行動","分析地區→界定戰場→確認敵行動→評估威脅","評估威脅→界定戰場→分析地區→確認敵行動","界定戰場→評估威脅→分析地區→確認敵行動"],"四步核心問題依序為：在哪、有何影響、有何威脅、如何行動。"],
+["I","作戰地區（AO）與利害地區（AOI）的範圍關係為？",["AOI 大於 AO","AO 大於 AOI","兩者範圍相同","互不相關"],"AO 由上級律定，AOI 為關切與監控的延伸區域，故 AOI > AO。"],
+["I","情報資料庫不足時，由情報人員提報補足者稱為？",["情報請求（PRs）","情蒐需求（CRs）","優先情報需求（PIR）","指定偵查區（NAI）"],"PRs 由情報人員提報；CRs 則由指揮官給予指導。"],
+["I","下列何者不屬於作戰環境特性分析的六大領域？",["人文社會","電磁","太空","氣象水文"],"六大領域：陸上、海上（含水下）、空中、電磁、太空、氣象水文。"],
+["I","敵軍可能作戰模式 DRAW-D 中的「R」代表？",["增援（Reinforce）","撤退（Retreat）","反擊（Riposte）","偵察（Recon）"],"D 防守、R 增援、A 攻擊、W 撤退、D 遲滯。"],
+["I","「我方打擊可獲最高效益」的目標稱為？",["高報酬目標（HPT）","高價值目標（HVT）","指定偵查區（NAI）","決勝點（DP）"],"HVT 是敵成功達成任務所需；HPT 是我打擊報酬最高者。"],
+["I","指定偵查區（NAI）的主要功用為？",["監視徵候，驗證或否定敵行動方案","列出敵高價值目標清單","律定我方作戰地區範圍","決定兵力集中時間"],"NAI 為特定情報地理區域，提供下達決心的依據。"],
+["I","擬定假定事項時，應以何種方式表述？",["以「敵將／將不」表述","以「我軍應」表述","以「可能」表述","以「預期」表述"],"假定事項須可能成事實、為計畫所必需，並以「敵將／將不」表述。"],
+["I","下列何者不是 AO 分析「時間因素」的 5 大項目？",["後勤補給時間","準備時間","機動時間","後續兵力增援時間"],"五項為：準備、作戰期程、機動、兵力集中、後續兵力增援時間。"],
+["I","作戰重心（COG）分析的第一步為？",["分析關鍵因素","找出核心打擊兵力","區分優勢與劣勢力量","擬定決勝點"],"順序：分析關鍵因素→區分優劣勢力量→找出重心。"],
+["I","下列何者「不屬於」敵行動方案（ECOA）的 5 大檢驗原則？",["適應性","適切性","獨特性","符合敵準則戰法"],"ECOA 五原則：適切性、可行性、可承受性、獨特性、符合敵準則戰法。「適應性」屬我方 COA 自我檢視。"],
+["I","PMESII-PT 與海軍任務變數的差異為？",["PMESII-PT 為戰略層級長期環境變數","PMESII-PT 為戰術層級直接作戰要素","兩者層級相同","任務變數有 8 項長期變數"],"PMESII-PT 為戰略層級 8 項長期變數；任務變數屬戰術層級。"],
+["I","CC、CR、CV 的正確鏈結順序為？",["關鍵能力→關鍵條件→關鍵要害","關鍵要害→關鍵條件→關鍵能力","關鍵條件→關鍵能力→關鍵要害","關鍵能力→關鍵要害→關鍵條件"],"掌握保護我方或打擊敵方 CV 之時空，即為決勝點（DP）。"],
+["I","IPOE 與一般情報作業的差異為？",["IPOE 為任務導向、定向彙整、動態回饋","IPOE 為平時廣泛蒐集建立資料庫","IPOE 只在戰後進行","兩者並無差異"],"一般作業是平時廣泛蒐集建庫；IPOE 為任務導向。"],
+["N","NPP 指參作業程序第 4 步為？",["COA 分析（兵推）","COA 研擬","COA 比較決定","任務分析"],"七步：受領任務→任務分析→COA研擬→COA分析→COA比較決定→計畫→轉移。"],
+["N","下列何者不是作戰藝術四大分析要素？",["時間（Time）","目標（Ends）","手段（Ways）","風險（Risks）"],"四要素為目標、手段、資源（Means）、風險。"],
+["N","自行衍生、為達成任務所必需的行動稱為？",["推斷行動","指定行動","關鍵行動","偶發行動"],"指定行動由上級明確交付；推斷行動為自行衍生；關鍵行動則對達成目標至為關鍵。"],
+["N","指揮官初步意圖的四個組成為？",["目的、方法、最終狀態、風險","目的、兵力、時間、風險","目標、手段、資源、風險","任務、執行、行政、指通"],"即 Purpose、Method、End State、Risk。"],
+["N","海軍作戰計畫五段式本文的第 3 段為？",["執行","任務","行政與支援","指揮與通網電"],"五段：狀況、任務、執行、行政與支援、指揮與通網電。"],
+["N","CCIR 的結構與數量限制為？",["PIR + FFIR，不超過 5 條","PIR + NAI，不超過 3 條","FFIR + CR，不超過 10 條","PRs + CRs，不限條數"],"CCIR = 優先情報需求（敵情）+ 友軍部隊情資需求（友軍）。"],
+["N","兵棋推演敵我對抗的三大循環順序為？",["行動→反應→反制","反應→行動→反制","行動→反制→反應","反制→行動→反應"],"Action → Reaction → Counteraction。"],
+["N","作戰計畫五大參謀附件中，附件二為？",["情報","人事","後勤","通網電"],"附件一人事、二情報、三後勤、四通網電、五政戰。"],
+["N","下列何者「不屬於」我方 COA 自我檢視五大特性？",["符合敵準則戰法","適應性","完整性","獨特性"],"我方 COA 檢視：適應性、可行性、可承受性、獨特性、完整性。「符合敵準則戰法」屬 ECOA 檢驗。"],
+["N","戰鬥節奏作戰執行評估的第二問為？",["Why（原因分析）","What happened（狀況）","Now what（建議與決心）","Who（責任歸屬）"],"What happened → Why → Now what。"],
+["N","風險管理五大步驟的第一步為？",["辨識威脅","評估風險","實施管控","監督評估"],"順序：辨識威脅→評估風險→發展管控與決心→實施管控→監督評估。"],
+["N","作戰設計（Operational Design）的第 3 步為？",["定義問題性質","瞭解戰略指導","掌握作戰環境","發展作戰途徑"],"四步：瞭解戰略指導→掌握作戰環境→定義問題性質→發展作戰途徑。"],
+["N","作戰計畫第一段「狀況」的 6 大標題，不包含下列何者？",["指揮官意圖","假定事項","敵軍","配屬派遣"],"六項：AO/AOI、關鍵因素、敵軍、我軍、配屬派遣、假定事項，須純客觀記述。"],
+["N","轉移階段「作戰會議」6 大標準程序的第一項為？",["意圖任務重述","IPOE 更新","指揮官裁定","評估要項"],"依序：意圖任務重述→IPOE更新→我軍COA與矩陣→各參意見→評估要項→指揮官裁定。"],
+["N","決心支援矩陣表的作用為？",["結合 NAI／CCIR 提供下決心的客觀條件","列出敵高價值目標","決定附件數量","劃分作戰地區"],"決心點為關鍵下達決心時機；決心支援矩陣讓決心有客觀依據。"]
+];
+const $=id=>document.getElementById(id),app=$("app");
+let scope="all",list=[],i=0,score=0,wrong=[];
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function home(){
+ const n=t=>Q.filter(q=>t=="all"||q[0]==t).length;
+ app.innerHTML=`<div class="q">選擇範圍</div>
+ <div class="row">${[["all","全部"],["I","IPOE"],["N","NPP"]].map(([k,l])=>`<button class="chip ${scope==k?"on":""}" data-s="${k}">${l}（${n(k)}題）</button>`).join("")}</div>
+ <p class="s">每題選完立即顯示對錯與解析，選項順序每次隨機。</p>
+ <button class="btn" id="go">開始測驗</button>`;
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{scope=b.dataset.s;home()});
+ $("go").onclick=()=>start(Q.filter(q=>scope=="all"||q[0]==scope));
+}
+function start(src){list=sh(src);i=0;score=0;wrong=[];show()}
+function show(){
+ const q=list[i],opts=sh(q[2].map((t,k)=>({t,ok:k==0})));
+ app.innerHTML=`<div class="meta"><span>第 ${i+1} / ${list.length} 題</span><span>${q[0]=="I"?"IPOE":"NPP"}・得分 ${score}</span></div>
+ <div class="bar"><i style="width:${i/list.length*100}%"></i></div>
+ <div class="q">${esc(q[1])}</div><div id="os"></div><div id="fb"></div>`;
+ const os=$("os");
+ opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=()=>{
+   os.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(opts[k].ok)x.classList.add("ok")});
+   if(o.ok)score++;else{b.classList.add("no");wrong.push(q)}
+   $("fb").innerHTML=`<div class="exp"><b>${o.ok?"✔ 答對了":"✘ 答錯了"}</b><br>${esc(q[3])}</div>
+   <div class="row"><button class="btn" id="nx">${i+1<list.length?"下一題":"查看結果"}</button></div>`;
+   $("nx").onclick=()=>{i++;i<list.length?show():done()};
+  };os.appendChild(b)});
+}
+function done(){
+ const p=Math.round(score/list.length*100);
+ app.innerHTML=`<div class="meta"><span>測驗完成</span></div><div class="big">${score} / ${list.length}（${p}%）</div>
+ <p class="s">${p>=90?"表現優異，考前保持手感！":p>=70?"不錯，再複習錯題就更穩了。":"建議回頭對照重點整理再練習一次。"}</p>
+ <div class="row"><button class="btn" id="again">重新測驗</button>${wrong.length?`<button class="btn g" id="rw">只練錯題（${wrong.length}）</button>`:""}<button class="btn g" id="hm">回首頁</button></div>
+ ${wrong.length?`<div class="q" style="margin-top:16px">錯題回顧</div>`+wrong.map(q=>`<div class="w">${esc(q[1])}<br><b>正解：${esc(q[2][0])}</b><br><span class="s">${esc(q[3])}</span></div>`).join(""):""}`;
+ $("again").onclick=()=>start(list);$("hm").onclick=home;
+ if(wrong.length)$("rw").onclick=()=>start(wrong);
+}
+home();
+</script></body></html>
